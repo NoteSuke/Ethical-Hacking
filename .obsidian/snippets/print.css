@@ -1,0 +1,630 @@
+/* ============================================================
+   print.css — Book-quality PDF export for Obsidian
+   Optimized for math, code, diagrams, and long-form study notes
+   Enable: Settings → Appearance → CSS snippets → toggle "print"
+   ============================================================ */
+
+@media print {
+
+  /* ============================================================
+     1. PAGE GEOMETRY & RUNNING HEADERS
+     ============================================================ */
+  @page {
+    size: A4;
+    margin: 22mm 20mm 24mm 20mm;
+  }
+
+  @page :first {
+    margin-top: 30mm;
+  }
+
+  @page :left  { margin-left: 22mm; margin-right: 18mm; }
+  @page :right { margin-left: 18mm; margin-right: 22mm; }
+
+  /* ============================================================
+     2. ROOT TYPOGRAPHY
+     ============================================================ */
+  :root {
+    --ink:        #111315;
+    --ink-soft:   #2a2d31;
+    --ink-mute:   #555a61;
+    --rule:       #c9ccd1;
+    --rule-soft:  #e4e6ea;
+    --paper:      #ffffff;
+    --tint:       #f6f7f9;
+    --accent:     #1f3a68;
+    --accent-soft:#eaf0fb;
+    --warn:       #b8650a;
+    --danger:     #a3122b;
+    --ok:         #1f6b3a;
+    --info:       #2a5db0;
+    --quote:      #6b6b6b;
+    --example:    #5a2e9c;
+  }
+
+  body,
+  .markdown-preview-view,
+  .markdown-rendered,
+  .print {
+    font-family: "EB Garamond", "Charter", "Sitka Text", "Cambria", "Georgia", serif;
+    font-size: 11pt;
+    line-height: 1.58;
+    color: var(--ink) !important;
+    background: var(--paper) !important;
+    font-feature-settings: "kern" 1, "liga" 1, "onum" 1, "calt" 1;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ============================================================
+     3. PARAGRAPHS — book-style flow
+     ============================================================ */
+  .markdown-preview-view p {
+    margin: 0;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* First paragraph after heading: no indent. Subsequent: indent. */
+  .markdown-preview-view p + p {
+    text-indent: 1.2em;
+    margin-top: 0;
+  }
+
+  /* Paragraphs after block elements reset indent */
+  .markdown-preview-view pre + p,
+  .markdown-preview-view blockquote + p,
+  .markdown-preview-view ul + p,
+  .markdown-preview-view ol + p,
+  .markdown-preview-view table + p,
+  .markdown-preview-view .callout + p,
+  .markdown-preview-view hr + p,
+  .markdown-preview-view figure + p,
+  .markdown-preview-view mjx-container[display="true"] + p {
+    text-indent: 0;
+    margin-top: 0.7em;
+  }
+
+  /* Spacing between regular paragraphs */
+  .markdown-preview-view p:not(:last-child) {
+    margin-bottom: 0.15em;
+  }
+
+  /* ============================================================
+     4. HEADINGS — clear hierarchy, never orphaned
+     ============================================================ */
+  .markdown-preview-view h1,
+  .markdown-preview-view h2,
+  .markdown-preview-view h3,
+  .markdown-preview-view h4,
+  .markdown-preview-view h5,
+  .markdown-preview-view h6 {
+    font-family: "Inter", "Söhne", "Helvetica Neue", "Arial", sans-serif;
+    color: var(--ink) !important;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    page-break-after: avoid;
+    break-after: avoid;
+    page-break-inside: avoid;
+  }
+
+  .markdown-preview-view h1 {
+    font-size: 24pt;
+    font-weight: 700;
+    margin: 0 0 0.8em 0;
+    padding-bottom: 0.3em;
+    border-bottom: 1.5px solid var(--ink);
+    letter-spacing: -0.015em;
+    page-break-before: auto;
+  }
+
+  .markdown-preview-view h2 {
+    font-size: 16pt;
+    font-weight: 600;
+    margin: 1.6em 0 0.45em 0;
+    padding-bottom: 0.2em;
+    border-bottom: 0.5px solid var(--rule);
+  }
+
+  .markdown-preview-view h3 {
+    font-size: 13pt;
+    margin: 1.3em 0 0.35em 0;
+    color: var(--ink-soft) !important;
+  }
+
+  .markdown-preview-view h4 {
+    font-size: 11.5pt;
+    margin: 1.1em 0 0.25em 0;
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  .markdown-preview-view h5,
+  .markdown-preview-view h6 {
+    font-size: 10.5pt;
+    margin: 1em 0 0.2em 0;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-mute) !important;
+  }
+
+  /* First heading on page shouldn't have a giant top margin */
+  .markdown-preview-view > h1:first-child,
+  .markdown-preview-view > h2:first-child,
+  .markdown-preview-view > h3:first-child {
+    margin-top: 0;
+  }
+
+  /* ============================================================
+     5. LINKS — subtle, print-aware
+     ============================================================ */
+  a, .internal-link, .external-link {
+    color: var(--accent) !important;
+    text-decoration: none !important;
+    border-bottom: 0.5px solid #b5c3da;
+  }
+
+  a:hover { border-bottom-color: var(--accent); }
+
+  /* ============================================================
+     6. INLINE CODE & KBD
+     ============================================================ */
+  code,
+  .markdown-preview-view code:not(pre code) {
+    font-family: "JetBrains Mono", "Iosevka", "Fira Code", "SF Mono", "Consolas", monospace;
+    font-size: 0.86em;
+    background: var(--tint) !important;
+    color: var(--ink) !important;
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 0.5px solid var(--rule-soft);
+    font-variant-ligatures: none;
+    white-space: nowrap;
+  }
+
+  kbd {
+    font-family: "JetBrains Mono", "Inter", sans-serif;
+    font-size: 0.82em;
+    background: #fff !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--rule);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    padding: 1px 5px;
+    box-shadow: 0 1px 0 var(--rule-soft);
+  }
+
+  /* ============================================================
+     7. CODE BLOCKS — never split, always readable
+     ============================================================ */
+  pre,
+  .markdown-preview-view pre,
+  .markdown-preview-view .code-block,
+  .markdown-preview-view pre > code {
+    font-family: "JetBrains Mono", "Iosevka", "Fira Code", "SF Mono", "Consolas", monospace !important;
+    font-size: 8.8pt !important;
+    line-height: 1.5 !important;
+    background: #fbfbfc !important;
+    color: var(--ink) !important;
+    border: 0.5px solid var(--rule) !important;
+    border-left: 2.5px solid var(--accent) !important;
+    border-radius: 3px !important;
+    padding: 10px 14px !important;
+    margin: 0.9em 0 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    overflow: visible !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word;
+    font-variant-ligatures: none;
+    font-feature-settings: normal;
+    tab-size: 2;
+  }
+
+  /* Code-Styler / Shiki compatibility */
+  .code-styler-pre,
+  .code-styler-line,
+  .code-styler-header {
+    background: transparent !important;
+    color: var(--ink) !important;
+  }
+  .code-styler-header {
+    border-bottom: 0.5px solid var(--rule-soft) !important;
+    padding-bottom: 4px !important;
+    margin-bottom: 6px !important;
+    font-size: 8pt !important;
+    color: var(--ink-mute) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Preserve syntax-highlight colors if present, just darken a touch for print */
+  pre .token, pre [class*="hljs-"], pre [class*="language-"] {
+    filter: saturate(0.85) brightness(0.92);
+  }
+
+  /* ============================================================
+     8. BLOCKQUOTES
+     ============================================================ */
+  blockquote,
+  .markdown-preview-view blockquote {
+    border: none !important;
+    border-left: 2px solid var(--quote) !important;
+    background: transparent !important;
+    color: var(--ink-soft) !important;
+    padding: 2px 0 2px 16px !important;
+    margin: 0.9em 0 0.9em 6px !important;
+    font-style: italic;
+    page-break-inside: avoid;
+  }
+
+  blockquote p { text-indent: 0 !important; }
+
+  /* ============================================================
+     9. CALLOUTS — semantic colors, print-perfect
+     ============================================================ */
+  .callout {
+    border: 0.5px solid var(--rule) !important;
+    border-left: 3px solid var(--callout-color, var(--ink-mute)) !important;
+    background: var(--callout-bg, #fbfbfc) !important;
+    border-radius: 4px !important;
+    padding: 10px 14px !important;
+    margin: 1em 0 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    color: var(--ink) !important;
+    box-shadow: none !important;
+  }
+
+  .callout-title {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    color: var(--callout-color, var(--ink)) !important;
+    font-size: 10.5pt;
+    margin-bottom: 4px;
+  }
+
+  .callout-icon { display: inline-block; margin-right: 4px; }
+  .callout-content p { text-indent: 0 !important; }
+  .callout-content > *:last-child { margin-bottom: 0 !important; }
+
+  .callout[data-callout="note"],
+  .callout[data-callout="info"]      { --callout-color: var(--info);    --callout-bg: #f4f8fd; }
+  .callout[data-callout="tip"],
+  .callout[data-callout="hint"],
+  .callout[data-callout="important"] { --callout-color: var(--ok);      --callout-bg: #f3faf5; }
+  .callout[data-callout="success"],
+  .callout[data-callout="check"],
+  .callout[data-callout="done"]      { --callout-color: var(--ok);      --callout-bg: #f3faf5; }
+  .callout[data-callout="warning"],
+  .callout[data-callout="caution"],
+  .callout[data-callout="attention"] { --callout-color: var(--warn);    --callout-bg: #fdf6ec; }
+  .callout[data-callout="danger"],
+  .callout[data-callout="error"],
+  .callout[data-callout="bug"],
+  .callout[data-callout="failure"],
+  .callout[data-callout="fail"],
+  .callout[data-callout="missing"]   { --callout-color: var(--danger);  --callout-bg: #fcf3f5; }
+  .callout[data-callout="abstract"],
+  .callout[data-callout="summary"],
+  .callout[data-callout="tldr"]      { --callout-color: var(--ink-mute);--callout-bg: var(--tint); }
+  .callout[data-callout="example"]   { --callout-color: var(--example); --callout-bg: #f7f3fc; }
+  .callout[data-callout="question"],
+  .callout[data-callout="help"],
+  .callout[data-callout="faq"]       { --callout-color: var(--warn);    --callout-bg: #fdf6ec; }
+  .callout[data-callout="quote"],
+  .callout[data-callout="cite"]      { --callout-color: var(--quote);   --callout-bg: transparent; }
+
+  /* ============================================================
+     10. TABLES — clean editorial style
+     ============================================================ */
+  table,
+  .markdown-preview-view table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    font-size: 9.8pt !important;
+    line-height: 1.45 !important;
+    margin: 1em 0 !important;
+    page-break-inside: avoid;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th, td {
+    border: none !important;
+    border-bottom: 0.5px solid var(--rule) !important;
+    padding: 6px 10px !important;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: transparent !important;
+    border-bottom: 1.5px solid var(--ink) !important;
+    border-top: 1.5px solid var(--ink) !important;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 9.2pt !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft) !important;
+  }
+
+  tbody tr:last-child td { border-bottom: 1.5px solid var(--ink) !important; }
+  tbody tr:nth-child(even) td { background: var(--tint) !important; }
+
+  /* Numeric cells right-aligned (heuristic via Dataview class if present) */
+  .dataview td.num, td.is-numeric { text-align: right; }
+
+  /* ============================================================
+     11. LISTS
+     ============================================================ */
+  ul, ol {
+    margin: 0.5em 0 0.9em 0;
+    padding-left: 1.5em;
+  }
+  li { margin: 0.18em 0; }
+  li > p { margin: 0.15em 0; text-indent: 0 !important; }
+  li > p + p { text-indent: 1.2em; }
+  ul ul, ol ol, ul ol, ol ul { margin: 0.25em 0 0.25em 0; }
+
+  ul { list-style-type: disc; }
+  ul ul { list-style-type: circle; }
+  ul ul ul { list-style-type: square; }
+
+  /* Task lists */
+  .task-list-item { list-style: none; padding-left: 0; }
+  .task-list-item-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 10px; height: 10px;
+    border: 1px solid var(--ink-mute);
+    border-radius: 2px;
+    margin-right: 8px;
+    margin-left: -18px;
+    vertical-align: 0.5px;
+    position: relative;
+  }
+  .task-list-item-checkbox:checked {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .task-list-item-checkbox:checked::after {
+    content: "✓";
+    color: #fff;
+    font-size: 8pt;
+    position: absolute;
+    top: -3px; left: 1px;
+    line-height: 1;
+  }
+
+  /* ============================================================
+     12. IMAGES & DIAGRAMS — figures with breathing room
+     ============================================================ */
+  img,
+  .markdown-preview-view img,
+  svg,
+  .excalidraw-svg,
+  .internal-embed img,
+  .image-embed img {
+    max-width: 100% !important;
+    height: auto !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    display: block;
+    margin: 1em auto;
+  }
+
+  /* Caption styling — alt text shown below when present */
+  .image-embed[alt]::after,
+  figure figcaption {
+    display: block;
+    text-align: center;
+    font-size: 9pt;
+    font-style: italic;
+    color: var(--ink-mute);
+    margin-top: 0.3em;
+  }
+
+  /* Mermaid / D2 / PlantUML / TikZ / Graphviz */
+  .mermaid,
+  .block-language-d2,
+  .block-language-plantuml,
+  .block-language-dot,
+  .block-language-graphviz,
+  .tikzjax-container,
+  .drawio-container {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    text-align: center;
+    margin: 1em 0;
+    background: transparent !important;
+  }
+  .mermaid svg,
+  .tikzjax-container svg { max-width: 100% !important; height: auto !important; }
+
+  /* Excalidraw drawings */
+  .excalidraw-embedded-img,
+  .internal-embed.media-embed.image-embed { text-align: center; }
+
+  /* ============================================================
+     13. MATH (MathJax) — proper display math spacing
+     ============================================================ */
+  mjx-container[display="true"] {
+    margin: 0.9em 0 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    overflow-x: visible !important;
+  }
+  mjx-container { font-size: 1.02em !important; }
+  mjx-container mjx-math { color: var(--ink) !important; }
+
+  /* Equation numbers when present */
+  .MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+    text-align: center !important;
+  }
+
+  /* ============================================================
+     14. HORIZONTAL RULES
+     ============================================================ */
+  hr {
+    border: none;
+    height: 0;
+    border-top: 0.5px solid var(--rule);
+    margin: 1.8em auto;
+    width: 60%;
+  }
+
+  /* Explicit page break */
+  .page-break, hr.page-break {
+    page-break-after: always;
+    border: none;
+    height: 0;
+    margin: 0;
+  }
+
+  /* ============================================================
+     15. HIGHLIGHTS (Highlightr plugin & default)
+     ============================================================ */
+  mark, .cm-highlight {
+    background: linear-gradient(transparent 55%, #fff3a8 55%) !important;
+    color: var(--ink) !important;
+    padding: 0 2px;
+    border-radius: 0;
+  }
+
+  /* Highlightr color variants */
+  mark.hltr-yellow { background: linear-gradient(transparent 55%, #fff3a8 55%) !important; }
+  mark.hltr-green  { background: linear-gradient(transparent 55%, #c8eccb 55%) !important; }
+  mark.hltr-blue   { background: linear-gradient(transparent 55%, #c9dffb 55%) !important; }
+  mark.hltr-pink   { background: linear-gradient(transparent 55%, #fbd1de 55%) !important; }
+  mark.hltr-orange { background: linear-gradient(transparent 55%, #fcd9b0 55%) !important; }
+  mark.hltr-red    { background: linear-gradient(transparent 55%, #f5c2c7 55%) !important; }
+  mark.hltr-purple { background: linear-gradient(transparent 55%, #ddc8f0 55%) !important; }
+
+  /* ============================================================
+     16. FOOTNOTES
+     ============================================================ */
+  .footnotes {
+    font-size: 9pt;
+    line-height: 1.45;
+    border-top: 0.5px solid var(--rule);
+    margin-top: 2.5em;
+    padding-top: 0.8em;
+    color: var(--ink-soft) !important;
+  }
+  .footnotes ol { padding-left: 1.2em; }
+  .footnote-ref a, .footnote-backref { text-decoration: none; }
+  sup.footnote-ref { font-size: 0.75em; }
+
+  /* ============================================================
+     17. DEFINITION LISTS
+     ============================================================ */
+  dl { margin: 0.8em 0; }
+  dt {
+    font-weight: 600;
+    font-family: "Inter", sans-serif;
+    margin-top: 0.6em;
+  }
+  dd { margin: 0.2em 0 0.6em 1.4em; }
+
+  /* ============================================================
+     18. DATAVIEW & EMBEDS
+     ============================================================ */
+  .dataview.table-view-table { width: 100%; }
+  .dataview.dataview-error { display: none !important; }
+
+  .markdown-embed,
+  .internal-embed {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0.6em 0 !important;
+  }
+  .markdown-embed-title { display: none !important; }
+
+  /* ============================================================
+     19. FRONTMATTER / METADATA — title page treatment
+     ============================================================ */
+  .frontmatter,
+  .metadata-container,
+  .metadata-properties-heading,
+  pre.frontmatter {
+    display: none !important;
+  }
+
+  /* ============================================================
+     20. PAGE-BREAK SAFETY NET
+     ============================================================ */
+  h1 { page-break-before: auto; }
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  figure, .callout, pre, table, blockquote,
+  mjx-container[display="true"],
+  .mermaid, .tikzjax-container,
+  .block-language-d2, .block-language-plantuml {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Keep heading + next paragraph together */
+  h1 + p, h2 + p, h3 + p, h4 + p,
+  h1 + ul, h2 + ul, h3 + ul,
+  h1 + ol, h2 + ol, h3 + ol {
+    page-break-before: avoid;
+    break-before: avoid;
+  }
+
+  /* ============================================================
+     21. HIDE OBSIDIAN UI NOISE
+     ============================================================ */
+  .frontmatter-container,
+  .embedded-backlinks,
+  .backlink-pane,
+  .mod-header,
+  .view-header,
+  .view-actions,
+  .status-bar,
+  .workspace-leaf-resize-handle,
+  .markdown-source-view,
+  .cm-gutters,
+  .cm-active,
+  .nav-folder,
+  .titlebar,
+  .workspace-ribbon,
+  .markdown-preview-pusher,
+  .inline-title,
+  .metadata-property-icon,
+  .mod-cta { display: none !important; }
+
+  /* Keep inline-title visible only if you actually want it as H1 substitute */
+  /* Comment the rule above for .inline-title if you want it shown */
+
+  /* ============================================================
+     22. SMART DETAILS — niceties
+     ============================================================ */
+
+  /* Print URLs after external links (optional, comment to disable) */
+  /*
+  a[href^="http"]:not([href*="obsidian.md"])::after {
+    content: " (" attr(href) ")";
+    font-size: 0.75em;
+    color: var(--ink-mute);
+    word-break: break-all;
+  }
+  */
+
+  /* Avoid breaking inside short blocks */
+  p, li { break-inside: avoid-page; }
+
+  /* Better justification for narrow columns */
+  .markdown-preview-view {
+    text-justify: inter-word;
+  }
+}

@@ -1,0 +1,629 @@
+/* ============================================================
+   Bear — clean port of shaodahong/theme-bear for Obsidian
+   Minimal-override design: set palette + Obsidian core vars,
+   let the default cascade render icons & chrome correctly.
+   Programmer-oriented: no rainbow headings, no gradients.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. PALETTE
+   ------------------------------------------------------------ */
+.theme-dark {
+  --bear-bg:            #1f2023;
+  --bear-bg-alt:        #2a2c30;  /* chrome — slightly lighter for contrast */
+  --bear-bg-line:       #282b31;
+  --bear-bg-raised:     #31343c;
+  --bear-bg-hover:      #3a3e47;
+  --bear-bg-indent:     #2f3033;
+  --bear-bg-gutter:     #5a5f66;
+  --bear-bg-badge:      #424852;
+
+  --bear-select:        #2c5a65;
+  --bear-select-soft:   #243d46;
+
+  --bear-fg:            #bcb28d;
+  --bear-fg-dim:        #999999;
+  --bear-fg-muted:      #828a82;
+  --bear-fg-faint:      rgba(188, 178, 141, 0.4);
+
+  --bear-pink:          #e03c8a;
+  --bear-orange:        #e6844f;
+  --bear-blue:          #58b2dc;
+  --bear-green:         #66a866;
+  --bear-purple:        #986db2;
+  --bear-gold:          #dda52d;
+  --bear-cyan:          #69b0ac;
+  --bear-teal:          #4ec9b0;
+  --bear-rust:          #ce9178;
+  --bear-olive:         #608b4e;
+  --bear-sand:          #d7ba7d;
+}
+
+.theme-light {
+  --bear-bg:            #faf6ee;
+  --bear-bg-alt:        #f1ecdf;
+  --bear-bg-line:       #efe9da;
+  --bear-bg-raised:     #e3ddcb;
+  --bear-bg-hover:      #e8e2cf;
+  --bear-bg-indent:     #e5dfcc;
+  --bear-bg-gutter:     #a89f86;
+  --bear-bg-badge:      #b5ab8e;
+
+  --bear-select:        #b8d3d8;
+  --bear-select-soft:   #cce0e3;
+
+  --bear-fg:            #3f3a2c;
+  --bear-fg-dim:        #6e6852;
+  --bear-fg-muted:      #8a8472;
+  --bear-fg-faint:      rgba(63, 58, 44, 0.4);
+
+  --bear-pink:          #c42375;
+  --bear-orange:        #c56a2e;
+  --bear-blue:          #2e80a8;
+  --bear-green:         #4c8b4c;
+  --bear-purple:        #7a4f94;
+  --bear-gold:          #b58520;
+  --bear-cyan:          #4a8a86;
+  --bear-teal:          #2ea08a;
+  --bear-rust:          #a8694e;
+  --bear-olive:         #4a6b3a;
+  --bear-sand:          #a38740;
+}
+
+/* ------------------------------------------------------------
+   2. OBSIDIAN CORE VARIABLES
+   No !important. Let cascade work — icons inherit from text vars.
+   ------------------------------------------------------------ */
+.theme-dark,
+.theme-light {
+  /* surfaces — alt is the chrome (titlebar, ribbon, statusbar) */
+  --background-primary:               var(--bear-bg);
+  --background-primary-alt:           var(--bear-bg-alt);
+  --background-secondary:             var(--bear-bg-alt);
+  --background-secondary-alt:         var(--bear-bg-alt);
+  --background-modifier-border:       var(--bear-bg-raised);
+  --background-modifier-border-hover: var(--bear-bg-hover);
+  --background-modifier-border-focus: var(--bear-orange);
+  --background-modifier-form-field:   var(--bear-bg-line);
+  --background-modifier-hover:        var(--bear-bg-hover);
+  --background-modifier-active-hover: var(--bear-select-soft);
+  --background-modifier-success:      rgba(102, 168, 102, 0.18);
+  --background-modifier-error:        rgba(224, 60, 138, 0.18);
+  --background-modifier-error-hover:  rgba(224, 60, 138, 0.28);
+  --background-modifier-message:      var(--bear-bg-line);
+
+  /* text — icons inherit from these */
+  --text-normal:        var(--bear-fg);
+  --text-muted:         var(--bear-fg-muted);
+  --text-faint:         var(--bear-fg-faint);
+  --text-on-accent:     var(--bear-bg);
+  --text-error:         var(--bear-pink);
+  --text-success:       var(--bear-green);
+  --text-warning:       var(--bear-orange);
+  --text-selection:     var(--bear-select);
+  --text-accent:        var(--bear-orange);
+  --text-accent-hover:  var(--bear-pink);
+
+  /* interactive */
+  --interactive-normal:       var(--bear-bg-line);
+  --interactive-hover:        var(--bear-bg-hover);
+  --interactive-accent:       var(--bear-orange);
+  --interactive-accent-hover: var(--bear-pink);
+  --interactive-success:      var(--bear-green);
+
+  /* links */
+  --link-color:                 var(--bear-blue);
+  --link-color-hover:           var(--bear-orange);
+  --link-unresolved-color:      var(--bear-pink);
+  --link-external-color:        var(--bear-blue);
+  --link-external-color-hover:  var(--bear-orange);
+
+  /* tags */
+  --tag-color:            var(--bear-orange);
+  --tag-background:       rgba(230, 132, 79, 0.10);
+  --tag-background-hover: rgba(230, 132, 79, 0.18);
+  --tag-border-color:     rgba(230, 132, 79, 0.25);
+  --tag-radius:           4px;
+
+  /* misc */
+  --hr-color:                       var(--bear-bg-raised);
+  --blockquote-border-color:        var(--bear-olive);
+  --blockquote-color:               var(--bear-fg-muted);
+  --indentation-guide-color:        var(--bear-bg-indent);
+  --indentation-guide-color-active: var(--bear-fg-muted);
+  --divider-color:                  var(--bear-bg-raised);
+  --divider-color-hover:            var(--bear-orange);
+
+  /* code */
+  --code-background:        var(--bear-bg-line);
+  --code-normal:            var(--bear-fg);
+  --code-block-background:  var(--bear-bg-line);
+
+  /* chrome — titlebar/statusbar use the alt bg for separation */
+  --titlebar-background:          var(--bear-bg-alt);
+  --titlebar-background-focused:  var(--bear-bg-alt);
+  --titlebar-text-color:          var(--bear-fg-muted);
+  --titlebar-text-color-focused:  var(--bear-fg);
+
+  --tab-background-active:          var(--bear-bg);
+  --tab-text-color-focused-active:  var(--bear-fg);
+  --tab-outline-color:              var(--bear-bg-raised);
+
+  --modal-background:    var(--bear-bg);
+  --prompt-border-color: var(--bear-bg-raised);
+
+  --checkbox-color:        var(--bear-orange);
+  --checkbox-color-hover:  var(--bear-pink);
+  --checkbox-border-color: var(--bear-fg-muted);
+
+  --caret-color:               var(--bear-fg);
+  --scrollbar-bg:              transparent;
+  --scrollbar-thumb-bg:        var(--bear-bg-hover);
+  --scrollbar-active-thumb-bg: var(--bear-fg-muted);
+
+  /* radii */
+  --radius-s: 3px;
+  --radius-m: 4px;
+  --radius-l: 6px;
+}
+
+/* ------------------------------------------------------------
+   3. CHROME — minimal opacity-based icon styling (Things pattern)
+   ------------------------------------------------------------ */
+
+/* Ribbon icons: dim by default, full opacity + accent on hover/active */
+.side-dock-ribbon-tab,
+.side-dock-ribbon-action,
+.workspace-ribbon-collapse-btn {
+  opacity: 0.55;
+  cursor: pointer;
+}
+.side-dock-ribbon-tab:hover,
+.side-dock-ribbon-action:hover,
+.workspace-ribbon-collapse-btn:hover {
+  opacity: 1;
+  color: var(--text-accent);
+}
+.side-dock-ribbon-tab.is-active {
+  opacity: 1;
+  color: var(--text-accent);
+}
+
+/* Tab header icons (close, more options on each tab) */
+.workspace-tab-header {
+  opacity: 0.85;
+}
+.workspace-tab-header.is-active {
+  opacity: 1;
+}
+.workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+.workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--text-normal);
+}
+
+/* Active tab — thin accent underline */
+.workspace-tab-header.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1.5px;
+  background: var(--bear-orange);
+}
+
+/* View header (top of each pane) */
+.view-header-icon {
+  color: var(--text-muted);
+}
+.view-header-icon:hover {
+  color: var(--text-accent);
+}
+
+/* Sidebar collapse: slight separation when collapsed */
+.workspace-ribbon.is-collapsed {
+  background-color: var(--background-primary-alt);
+}
+.workspace-ribbon.mod-left.is-collapsed,
+.workspace-ribbon.mod-right.is-collapsed {
+  border-color: var(--background-modifier-border);
+}
+
+/* Status bar */
+.status-bar {
+  border-top: 0.5px solid var(--background-modifier-border);
+}
+
+/* ------------------------------------------------------------
+   4. HEADINGS — single foreground color, hierarchy via size/weight
+   ------------------------------------------------------------ */
+.theme-dark,
+.theme-light {
+  --h1-color: var(--bear-fg);
+  --h2-color: var(--bear-fg);
+  --h3-color: var(--bear-fg);
+  --h4-color: var(--bear-fg);
+  --h5-color: var(--bear-fg);
+  --h6-color: var(--bear-fg-muted);
+
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+}
+
+.markdown-preview-view h1,
+.markdown-source-view.mod-cm6 .HyperMD-header-1 {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 0.2em;
+}
+
+/* ------------------------------------------------------------
+   5. SYNTAX HIGHLIGHTING — Bear's palette where it serves reading
+   ------------------------------------------------------------ */
+.theme-dark,
+.theme-light {
+  --code-comment:     var(--bear-fg-muted);
+  --code-keyword:     var(--bear-pink);
+  --code-function:    var(--bear-blue);
+  --code-tag:         var(--bear-pink);
+  --code-property:    var(--bear-orange);
+  --code-string:      var(--bear-green);
+  --code-value:       var(--bear-fg);
+  --code-operator:    var(--bear-fg);
+  --code-punctuation: var(--bear-fg);
+  --code-important:   var(--bear-pink);
+  --code-number:      var(--bear-purple);
+  --code-class:       var(--bear-blue);
+  --code-variable:    var(--bear-fg);
+  --code-constant:    var(--bear-blue);
+  --code-escape:      var(--bear-blue);
+}
+
+/* CodeMirror */
+.cm-s-obsidian .cm-comment      { color: var(--code-comment); font-style: italic; }
+.cm-s-obsidian .cm-keyword      { color: var(--code-keyword); }
+.cm-s-obsidian .cm-def          { color: var(--code-function); }
+.cm-s-obsidian .cm-string,
+.cm-s-obsidian .cm-string-2     { color: var(--code-string); }
+.cm-s-obsidian .cm-number       { color: var(--code-number); }
+.cm-s-obsidian .cm-atom         { color: var(--code-constant); }
+.cm-s-obsidian .cm-property     { color: var(--code-property); }
+.cm-s-obsidian .cm-variable-2   { color: var(--bear-orange); }
+.cm-s-obsidian .cm-variable-3,
+.cm-s-obsidian .cm-type         { color: var(--bear-blue); }
+.cm-s-obsidian .cm-builtin      { color: var(--bear-blue); }
+.cm-s-obsidian .cm-tag          { color: var(--code-tag); }
+.cm-s-obsidian .cm-attribute    { color: var(--bear-orange); }
+.cm-s-obsidian .cm-meta         { color: var(--bear-blue); }
+.cm-s-obsidian .cm-qualifier    { color: var(--bear-sand); }
+.cm-s-obsidian .cm-link         { color: var(--bear-blue); }
+.cm-s-obsidian .cm-url          { color: var(--bear-blue); }
+
+/* Prism (reading view) */
+.markdown-preview-view .token.comment,
+.markdown-preview-view .token.prolog,
+.markdown-preview-view .token.cdata           { color: var(--code-comment); font-style: italic; }
+.markdown-preview-view .token.keyword,
+.markdown-preview-view .token.important       { color: var(--code-keyword); }
+.markdown-preview-view .token.function,
+.markdown-preview-view .token.function-name   { color: var(--code-function); }
+.markdown-preview-view .token.string,
+.markdown-preview-view .token.char            { color: var(--code-string); }
+.markdown-preview-view .token.attr-value      { color: var(--bear-rust); }
+.markdown-preview-view .token.number,
+.markdown-preview-view .token.boolean         { color: var(--code-number); }
+.markdown-preview-view .token.property,
+.markdown-preview-view .token.attr-name       { color: var(--code-property); }
+.markdown-preview-view .token.class-name,
+.markdown-preview-view .token.maybe-class-name { color: var(--bear-blue); }
+.markdown-preview-view .token.tag,
+.markdown-preview-view .token.selector        { color: var(--code-tag); }
+.markdown-preview-view .token.constant,
+.markdown-preview-view .token.symbol          { color: var(--bear-blue); }
+.markdown-preview-view .token.regex           { color: var(--bear-rust); }
+.markdown-preview-view .token.builtin         { color: var(--bear-blue); }
+
+/* ------------------------------------------------------------
+   6. MARKDOWN
+   ------------------------------------------------------------ */
+
+/* Inline code */
+.markdown-preview-view code:not(pre code),
+.markdown-rendered code:not(pre code) {
+  color: var(--bear-orange);
+  background: var(--bear-bg-line);
+  border: 0.5px solid var(--background-modifier-border);
+  padding: 1px 5px;
+  border-radius: var(--radius-s);
+  font-size: 0.88em;
+}
+
+/* Code blocks */
+.markdown-preview-view pre,
+.markdown-rendered pre {
+  background: var(--bear-bg-line);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+/* Bold — weight only, no recolor */
+.cm-s-obsidian .cm-strong,
+.markdown-preview-view strong {
+  color: var(--bear-fg);
+  font-weight: 700;
+}
+
+/* Italic — just italic */
+.cm-s-obsidian .cm-em,
+.markdown-preview-view em {
+  color: var(--bear-fg);
+  font-style: italic;
+}
+
+/* Blockquote */
+.markdown-preview-view blockquote,
+.markdown-rendered blockquote {
+  border-left: 3px solid var(--background-modifier-border);
+  background: transparent;
+  color: var(--bear-fg-muted);
+  padding-left: 1em;
+}
+
+/* Internal/external links */
+.markdown-preview-view a.internal-link {
+  color: var(--bear-blue);
+  text-decoration: none;
+  border-bottom: 0.5px solid rgba(88, 178, 220, 0.35);
+}
+.markdown-preview-view a.internal-link:hover {
+  border-bottom-color: var(--bear-blue);
+}
+.markdown-preview-view a.internal-link.is-unresolved {
+  color: var(--bear-pink);
+  border-bottom-color: rgba(224, 60, 138, 0.35);
+}
+.markdown-preview-view a.external-link {
+  color: var(--bear-blue);
+  text-decoration: none;
+  border-bottom: 0.5px solid rgba(88, 178, 220, 0.35);
+}
+
+/* Tags — flat chip */
+.tag, a.tag {
+  color: var(--bear-orange);
+  background: var(--tag-background);
+  border: 0.5px solid var(--tag-border-color);
+  border-radius: var(--radius-s);
+  padding: 1px 6px;
+  font-size: 0.82em;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Lists */
+.markdown-preview-view ul > li::marker,
+.markdown-preview-view ol > li::marker { color: var(--bear-fg-muted); }
+.cm-s-obsidian .cm-formatting-list { color: var(--bear-fg-muted); }
+
+input[type="checkbox"] { accent-color: var(--bear-orange); }
+
+/* Tables */
+.markdown-preview-view table,
+.markdown-rendered table {
+  border-collapse: collapse;
+  border: 1px solid var(--background-modifier-border);
+}
+.markdown-preview-view th {
+  background: var(--bear-bg-line);
+  color: var(--bear-fg);
+  border-bottom: 1px solid var(--background-modifier-border);
+  font-weight: 600;
+}
+.markdown-preview-view td {
+  border: 0.5px solid var(--background-modifier-border);
+}
+
+.markdown-preview-view hr {
+  border: none;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+/* ------------------------------------------------------------
+   7. CALLOUTS — semantic color
+   ------------------------------------------------------------ */
+.callout {
+  --callout-radius: var(--radius-m);
+  border: 0.5px solid var(--background-modifier-border);
+}
+.callout[data-callout="note"],
+.callout[data-callout="info"]      { --callout-color: 88, 178, 220; }
+.callout[data-callout="tip"],
+.callout[data-callout="hint"],
+.callout[data-callout="important"] { --callout-color: 105, 176, 172; }
+.callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="done"]      { --callout-color: 102, 168, 102; }
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="attention"] { --callout-color: 230, 132, 79; }
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="bug"],
+.callout[data-callout="failure"]   { --callout-color: 224, 60, 138; }
+.callout[data-callout="example"]   { --callout-color: 152, 109, 178; }
+.callout[data-callout="quote"],
+.callout[data-callout="cite"]      { --callout-color: 96, 139, 78; }
+.callout[data-callout="abstract"],
+.callout[data-callout="summary"],
+.callout[data-callout="tldr"]      { --callout-color: 221, 165, 45; }
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"]       { --callout-color: 230, 132, 79; }
+
+/* ------------------------------------------------------------
+   8. EDITOR DETAILS
+   ------------------------------------------------------------ */
+
+/* Cursor */
+.cm-s-obsidian .CodeMirror-cursor,
+.markdown-source-view .cm-cursor,
+.cm-cursor {
+  border-left-color: var(--bear-fg);
+  border-left-width: 2px;
+}
+
+/* Selection */
+::selection {
+  background: var(--bear-select);
+  color: var(--bear-fg);
+}
+.cm-s-obsidian div.CodeMirror-selected,
+.cm-s-obsidian .CodeMirror-selectedtext {
+  background: var(--bear-select);
+}
+
+/* Active line */
+.cm-s-obsidian .CodeMirror-activeline-background,
+.markdown-source-view.mod-cm6 .cm-active.cm-line {
+  background: var(--bear-bg-line);
+}
+
+/* Line numbers — scoped narrowly so fold gutter icons stay visible */
+.cm-s-obsidian .CodeMirror-linenumber,
+.markdown-source-view.mod-cm6 .cm-lineNumbers .cm-gutterElement {
+  color: var(--bear-bg-gutter);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar-thumb {
+  background: var(--bear-bg-hover);
+  border-radius: var(--radius-l);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bear-fg-muted);
+}
+
+/* ------------------------------------------------------------
+   9. GRAPH VIEW
+   ------------------------------------------------------------ */
+.graph-view.color-fill              { color: var(--bear-orange); }
+.graph-view.color-fill-focused      { color: var(--bear-pink); }
+.graph-view.color-fill-tag          { color: var(--bear-gold); }
+.graph-view.color-fill-attachment   { color: var(--bear-blue); }
+.graph-view.color-fill-unresolved   { color: var(--bear-fg-muted); }
+.graph-view.color-arrow             { color: var(--bear-fg-muted); }
+.graph-view.color-line              { color: var(--background-modifier-border); }
+.graph-view.color-text              { color: var(--bear-fg); }
+.graph-view.color-fill-highlight    { color: var(--bear-orange); }
+.graph-view.color-line-highlight    { color: var(--bear-orange); }
+
+/* ------------------------------------------------------------
+   10. SEARCH & COMMAND PALETTE
+   ------------------------------------------------------------ */
+.suggestion-item.is-selected,
+.menu-item.selected,
+.suggestion-item.mod-active {
+  background: var(--bear-select-soft);
+  color: var(--bear-fg);
+}
+.suggestion-highlight,
+.search-result-file-matched-text {
+  color: var(--bear-orange);
+  font-weight: 600;
+  background: transparent;
+}
+
+/* ------------------------------------------------------------
+   11. BUTTONS & INPUTS
+   ------------------------------------------------------------ */
+button.mod-cta,
+.mod-cta {
+  background: var(--bear-orange);
+  color: var(--bear-bg);
+  border: none;
+  font-weight: 600;
+  border-radius: var(--radius-m);
+}
+button.mod-cta:hover,
+.mod-cta:hover { background: var(--bear-pink); }
+
+/* Settings dropdowns / selects — flat, no popout shadow */
+.dropdown,
+select.dropdown,
+select {
+  background-color: var(--bear-bg-line);
+  color: var(--bear-fg);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: none;
+  background-image: none;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 4px 26px 4px 8px;
+  /* custom caret */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23828a82' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+.dropdown:hover,
+select:hover {
+  border-color: var(--bear-bg-hover);
+  box-shadow: none;
+}
+.dropdown:focus,
+select:focus {
+  border-color: var(--bear-orange);
+  outline: none;
+  box-shadow: none;
+}
+
+/* Text inputs in settings — match the flat look */
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+textarea {
+  background-color: var(--bear-bg-line);
+  color: var(--bear-fg);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: none;
+}
+input:focus,
+textarea:focus {
+  border-color: var(--bear-orange);
+  outline: none;
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------
+   12. PROPERTIES PANEL
+   ------------------------------------------------------------ */
+.metadata-property-key { color: var(--bear-fg-muted); }
+.metadata-property-value { color: var(--bear-fg); }
+.metadata-container { border-bottom: 0.5px solid var(--background-modifier-border); }
+
+/* ------------------------------------------------------------
+   13. EMBEDS & FRONTMATTER
+   ------------------------------------------------------------ */
+.frontmatter-container { background: var(--bear-bg-line); }
+
+.markdown-embed,
+.internal-embed {
+  border: 1px solid var(--background-modifier-border);
+  background: var(--bear-bg-line);
+  border-radius: var(--radius-m);
+}
+
+/* ------------------------------------------------------------
+   14. HIGHLIGHTR PLUGIN
+   ------------------------------------------------------------ */
+mark.hltr-yellow { background: rgba(221, 165, 45, 0.32); color: var(--bear-fg); }
+mark.hltr-green  { background: rgba(102, 168, 102, 0.30); color: var(--bear-fg); }
+mark.hltr-blue   { background: rgba(88, 178, 220, 0.30);  color: var(--bear-fg); }
+mark.hltr-pink   { background: rgba(224, 60, 138, 0.28);  color: var(--bear-fg); }
+mark.hltr-orange { background: rgba(230, 132, 79, 0.30);  color: var(--bear-fg); }
+mark.hltr-red    { background: rgba(244, 71, 71, 0.28);   color: var(--bear-fg); }
+mark.hltr-purple { background: rgba(152, 109, 178, 0.30); color: var(--bear-fg); }

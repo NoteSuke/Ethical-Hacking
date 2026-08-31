@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Ethical Hacking Study Notes"
+  short_description: "Research and write high-quality Ethical Hacking notes"
+  default_prompt: "Use $web-ethical-hacking-study-notes to research an Ethical Hacking topic from authoritative online sources and save syllabus-aligned study notes in 6 - Full Notes/."

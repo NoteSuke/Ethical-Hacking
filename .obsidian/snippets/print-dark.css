@@ -1,0 +1,549 @@
+/* ============================================================
+   print-dark.css — Dark-mode PDF export companion to print.css
+   Use ONE of print.css OR print-dark.css at export time.
+   Enable: Settings → Appearance → CSS snippets → toggle "print-dark"
+   Pair with: better-export-pdf → Page Theme: Dark
+   ============================================================ */
+
+@media print {
+
+  /* ------------------------------------------------------------
+     1. PAGE GEOMETRY
+     ------------------------------------------------------------ */
+  @page {
+    size: A4;
+    margin: 22mm 20mm 24mm 20mm;
+    background: #1a1b1e;
+  }
+  @page :first { margin-top: 30mm; }
+  @page :left  { margin-left: 22mm; margin-right: 18mm; }
+  @page :right { margin-left: 18mm; margin-right: 22mm; }
+
+  /* ------------------------------------------------------------
+     2. PALETTE — dark, easy on the eye, print-readable on screen PDFs
+     ------------------------------------------------------------ */
+  :root {
+    --ink:        #e6e2d2;   /* primary text — warm off-white */
+    --ink-soft:   #c9c4b0;
+    --ink-mute:   #8a8674;
+    --rule:       #3a3c40;
+    --rule-soft:  #2a2c30;
+    --paper:      #1a1b1e;   /* page background */
+    --tint:       #23252a;   /* code block / table zebra */
+    --accent:     #6fa8dc;   /* links */
+    --accent-soft:#1f2c3a;
+    --warn:       #e6a040;
+    --danger:     #e0566f;
+    --ok:         #6cc080;
+    --info:       #6fa8dc;
+    --quote:      #9a9686;
+    --example:    #b08ad0;
+  }
+
+  html, body {
+    background: var(--paper) !important;
+  }
+
+  body,
+  .markdown-preview-view,
+  .markdown-rendered,
+  .print {
+    font-family: "EB Garamond", "Charter", "Sitka Text", "Cambria", "Georgia", serif;
+    font-size: 11pt;
+    line-height: 1.58;
+    color: var(--ink) !important;
+    background: var(--paper) !important;
+    font-feature-settings: "kern" 1, "liga" 1, "onum" 1, "calt" 1;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* ------------------------------------------------------------
+     3. PARAGRAPHS
+     ------------------------------------------------------------ */
+  .markdown-preview-view p {
+    margin: 0;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+    orphans: 3;
+    widows: 3;
+  }
+  .markdown-preview-view p + p { text-indent: 1.2em; margin-top: 0; }
+  .markdown-preview-view pre + p,
+  .markdown-preview-view blockquote + p,
+  .markdown-preview-view ul + p,
+  .markdown-preview-view ol + p,
+  .markdown-preview-view table + p,
+  .markdown-preview-view .callout + p,
+  .markdown-preview-view hr + p,
+  .markdown-preview-view figure + p,
+  .markdown-preview-view mjx-container[display="true"] + p {
+    text-indent: 0;
+    margin-top: 0.7em;
+  }
+  .markdown-preview-view p:not(:last-child) { margin-bottom: 0.15em; }
+
+  /* ------------------------------------------------------------
+     4. HEADINGS
+     ------------------------------------------------------------ */
+  .markdown-preview-view h1,
+  .markdown-preview-view h2,
+  .markdown-preview-view h3,
+  .markdown-preview-view h4,
+  .markdown-preview-view h5,
+  .markdown-preview-view h6 {
+    font-family: "Inter", "Söhne", "Helvetica Neue", "Arial", sans-serif;
+    color: var(--ink) !important;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    page-break-after: avoid;
+    break-after: avoid;
+    page-break-inside: avoid;
+  }
+  .markdown-preview-view h1 {
+    font-size: 24pt;
+    font-weight: 700;
+    margin: 0 0 0.8em 0;
+    padding-bottom: 0.3em;
+    border-bottom: 1.5px solid var(--ink);
+    letter-spacing: -0.015em;
+  }
+  .markdown-preview-view h2 {
+    font-size: 16pt;
+    margin: 1.6em 0 0.45em 0;
+    padding-bottom: 0.2em;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .markdown-preview-view h3 {
+    font-size: 13pt;
+    margin: 1.3em 0 0.35em 0;
+    color: var(--ink-soft) !important;
+  }
+  .markdown-preview-view h4 {
+    font-size: 11.5pt;
+    margin: 1.1em 0 0.25em 0;
+    font-style: italic;
+    font-weight: 600;
+  }
+  .markdown-preview-view h5,
+  .markdown-preview-view h6 {
+    font-size: 10.5pt;
+    margin: 1em 0 0.2em 0;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-mute) !important;
+  }
+  .markdown-preview-view > h1:first-child,
+  .markdown-preview-view > h2:first-child,
+  .markdown-preview-view > h3:first-child { margin-top: 0; }
+
+  /* ------------------------------------------------------------
+     5. LINKS
+     ------------------------------------------------------------ */
+  a, .internal-link, .external-link {
+    color: var(--accent) !important;
+    text-decoration: none !important;
+    border-bottom: 0.5px solid #3a5572;
+  }
+  a:hover { border-bottom-color: var(--accent); }
+
+  /* ------------------------------------------------------------
+     6. INLINE CODE & KBD
+     ------------------------------------------------------------ */
+  code,
+  .markdown-preview-view code:not(pre code) {
+    font-family: "JetBrains Mono", "Iosevka", "Fira Code", "SF Mono", "Consolas", monospace;
+    font-size: 0.86em;
+    background: var(--tint) !important;
+    color: #e6844f !important;          /* warm orange — readable on dark */
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 0.5px solid var(--rule);
+    font-variant-ligatures: none;
+    white-space: nowrap;
+  }
+  kbd {
+    font-family: "JetBrains Mono", "Inter", sans-serif;
+    font-size: 0.82em;
+    background: var(--tint) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--rule);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    padding: 1px 5px;
+  }
+
+  /* ------------------------------------------------------------
+     7. CODE BLOCKS
+     ------------------------------------------------------------ */
+  pre,
+  .markdown-preview-view pre,
+  .markdown-preview-view .code-block,
+  .markdown-preview-view pre > code {
+    font-family: "JetBrains Mono", "Iosevka", "Fira Code", "SF Mono", "Consolas", monospace !important;
+    font-size: 8.8pt !important;
+    line-height: 1.5 !important;
+    background: var(--tint) !important;
+    color: var(--ink) !important;
+    border: 0.5px solid var(--rule) !important;
+    border-left: 2.5px solid var(--accent) !important;
+    border-radius: 3px !important;
+    padding: 10px 14px !important;
+    margin: 0.9em 0 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    overflow: visible !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word;
+    font-variant-ligatures: none;
+    font-feature-settings: normal;
+    tab-size: 2;
+  }
+  .code-styler-pre,
+  .code-styler-line,
+  .code-styler-header {
+    background: transparent !important;
+    color: var(--ink) !important;
+  }
+  .code-styler-header {
+    border-bottom: 0.5px solid var(--rule) !important;
+    padding-bottom: 4px !important;
+    margin-bottom: 6px !important;
+    font-size: 8pt !important;
+    color: var(--ink-mute) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  /* Brighten syntax tokens slightly for dark bg */
+  pre .token, pre [class*="hljs-"], pre [class*="language-"] {
+    filter: saturate(1.05) brightness(1.05);
+  }
+
+  /* ------------------------------------------------------------
+     8. BLOCKQUOTES
+     ------------------------------------------------------------ */
+  blockquote,
+  .markdown-preview-view blockquote {
+    border: none !important;
+    border-left: 2px solid var(--quote) !important;
+    background: transparent !important;
+    color: var(--ink-soft) !important;
+    padding: 2px 0 2px 16px !important;
+    margin: 0.9em 0 0.9em 6px !important;
+    font-style: italic;
+    page-break-inside: avoid;
+  }
+  blockquote p { text-indent: 0 !important; }
+
+  /* ------------------------------------------------------------
+     9. CALLOUTS
+     ------------------------------------------------------------ */
+  .callout {
+    border: 0.5px solid var(--rule) !important;
+    border-left: 3px solid var(--callout-color, var(--ink-mute)) !important;
+    background: var(--callout-bg, var(--tint)) !important;
+    border-radius: 4px !important;
+    padding: 10px 14px !important;
+    margin: 1em 0 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    color: var(--ink) !important;
+    box-shadow: none !important;
+  }
+  .callout-title {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    color: var(--callout-color, var(--ink)) !important;
+    font-size: 10.5pt;
+    margin-bottom: 4px;
+  }
+  .callout-icon { display: inline-block; margin-right: 4px; }
+  .callout-content p { text-indent: 0 !important; }
+  .callout-content > *:last-child { margin-bottom: 0 !important; }
+
+  .callout[data-callout="note"],
+  .callout[data-callout="info"]      { --callout-color: var(--info);    --callout-bg: #1c2733; }
+  .callout[data-callout="tip"],
+  .callout[data-callout="hint"],
+  .callout[data-callout="important"] { --callout-color: var(--ok);      --callout-bg: #1d2a22; }
+  .callout[data-callout="success"],
+  .callout[data-callout="check"],
+  .callout[data-callout="done"]      { --callout-color: var(--ok);      --callout-bg: #1d2a22; }
+  .callout[data-callout="warning"],
+  .callout[data-callout="caution"],
+  .callout[data-callout="attention"] { --callout-color: var(--warn);    --callout-bg: #2c2418; }
+  .callout[data-callout="danger"],
+  .callout[data-callout="error"],
+  .callout[data-callout="bug"],
+  .callout[data-callout="failure"],
+  .callout[data-callout="fail"],
+  .callout[data-callout="missing"]   { --callout-color: var(--danger);  --callout-bg: #2c1c20; }
+  .callout[data-callout="abstract"],
+  .callout[data-callout="summary"],
+  .callout[data-callout="tldr"]      { --callout-color: var(--ink-mute);--callout-bg: var(--tint); }
+  .callout[data-callout="example"]   { --callout-color: var(--example); --callout-bg: #25203a; }
+  .callout[data-callout="question"],
+  .callout[data-callout="help"],
+  .callout[data-callout="faq"]       { --callout-color: var(--warn);    --callout-bg: #2c2418; }
+  .callout[data-callout="quote"],
+  .callout[data-callout="cite"]      { --callout-color: var(--quote);   --callout-bg: transparent; }
+
+  /* ------------------------------------------------------------
+     10. TABLES
+     ------------------------------------------------------------ */
+  table,
+  .markdown-preview-view table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    font-size: 9.8pt !important;
+    line-height: 1.45 !important;
+    margin: 1em 0 !important;
+    page-break-inside: avoid;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    border: none !important;
+    border-bottom: 0.5px solid var(--rule) !important;
+    padding: 6px 10px !important;
+    text-align: left;
+    vertical-align: top;
+    color: var(--ink) !important;
+  }
+  thead th {
+    background: transparent !important;
+    border-bottom: 1.5px solid var(--ink) !important;
+    border-top: 1.5px solid var(--ink) !important;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 9.2pt !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft) !important;
+  }
+  tbody tr:last-child td { border-bottom: 1.5px solid var(--ink) !important; }
+  tbody tr:nth-child(even) td { background: var(--tint) !important; }
+  .dataview td.num, td.is-numeric { text-align: right; }
+
+  /* ------------------------------------------------------------
+     11. LISTS
+     ------------------------------------------------------------ */
+  ul, ol { margin: 0.5em 0 0.9em 0; padding-left: 1.5em; }
+  li { margin: 0.18em 0; }
+  li > p { margin: 0.15em 0; text-indent: 0 !important; }
+  li > p + p { text-indent: 1.2em; }
+  ul ul, ol ol, ul ol, ol ul { margin: 0.25em 0 0.25em 0; }
+  ul { list-style-type: disc; }
+  ul ul { list-style-type: circle; }
+  ul ul ul { list-style-type: square; }
+  ul li::marker, ol li::marker { color: var(--ink-mute); }
+
+  .task-list-item { list-style: none; padding-left: 0; }
+  .task-list-item-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 10px; height: 10px;
+    border: 1px solid var(--ink-mute);
+    border-radius: 2px;
+    margin-right: 8px;
+    margin-left: -18px;
+    vertical-align: 0.5px;
+    position: relative;
+    background: transparent;
+  }
+  .task-list-item-checkbox:checked {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .task-list-item-checkbox:checked::after {
+    content: "✓";
+    color: var(--paper);
+    font-size: 8pt;
+    position: absolute;
+    top: -3px; left: 1px;
+    line-height: 1;
+  }
+
+  /* ------------------------------------------------------------
+     12. IMAGES & DIAGRAMS
+     ------------------------------------------------------------ */
+  img,
+  .markdown-preview-view img,
+  svg,
+  .excalidraw-svg,
+  .internal-embed img,
+  .image-embed img {
+    max-width: 100% !important;
+    height: auto !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    display: block;
+    margin: 1em auto;
+  }
+  .image-embed[alt]::after,
+  figure figcaption {
+    display: block;
+    text-align: center;
+    font-size: 9pt;
+    font-style: italic;
+    color: var(--ink-mute);
+    margin-top: 0.3em;
+  }
+
+  /* Diagrams: wrap with a light card so they're readable on dark page */
+  .mermaid,
+  .block-language-d2,
+  .block-language-plantuml,
+  .block-language-dot,
+  .block-language-graphviz,
+  .tikzjax-container,
+  .drawio-container {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    text-align: center;
+    margin: 1em 0;
+    background: #f6f6f4 !important;       /* light card so SVG strokes show */
+    padding: 12px;
+    border-radius: 4px;
+    border: 0.5px solid var(--rule);
+  }
+  .mermaid svg,
+  .tikzjax-container svg { max-width: 100% !important; height: auto !important; }
+
+  /* ------------------------------------------------------------
+     13. MATH (MathJax) — invert color
+     ------------------------------------------------------------ */
+  mjx-container[display="true"] {
+    margin: 0.9em 0 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    overflow-x: visible !important;
+  }
+  mjx-container { font-size: 1.02em !important; }
+  mjx-container mjx-math { color: var(--ink) !important; }
+  .MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+    text-align: center !important;
+  }
+
+  /* ------------------------------------------------------------
+     14. HORIZONTAL RULES
+     ------------------------------------------------------------ */
+  hr {
+    border: none;
+    height: 0;
+    border-top: 0.5px solid var(--rule);
+    margin: 1.8em auto;
+    width: 60%;
+  }
+  .page-break, hr.page-break {
+    page-break-after: always;
+    border: none;
+    height: 0;
+    margin: 0;
+  }
+
+  /* ------------------------------------------------------------
+     15. HIGHLIGHTS — replace gradient hack with solid block on dark
+     ------------------------------------------------------------ */
+  mark, .cm-highlight {
+    background: rgba(221, 165, 45, 0.30) !important;
+    color: var(--ink) !important;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  mark.hltr-yellow { background: rgba(221, 165, 45, 0.30) !important; }
+  mark.hltr-green  { background: rgba(108, 192, 128, 0.28) !important; }
+  mark.hltr-blue   { background: rgba(111, 168, 220, 0.28) !important; }
+  mark.hltr-pink   { background: rgba(224, 86, 111, 0.28)  !important; }
+  mark.hltr-orange { background: rgba(230, 160, 64, 0.28)  !important; }
+  mark.hltr-red    { background: rgba(224, 86, 111, 0.28)  !important; }
+  mark.hltr-purple { background: rgba(176, 138, 208, 0.28) !important; }
+
+  /* ------------------------------------------------------------
+     16. FOOTNOTES / DEFINITION LISTS
+     ------------------------------------------------------------ */
+  .footnotes {
+    font-size: 9pt;
+    line-height: 1.45;
+    border-top: 0.5px solid var(--rule);
+    margin-top: 2.5em;
+    padding-top: 0.8em;
+    color: var(--ink-soft) !important;
+  }
+  .footnotes ol { padding-left: 1.2em; }
+  sup.footnote-ref { font-size: 0.75em; }
+
+  dl { margin: 0.8em 0; }
+  dt {
+    font-weight: 600;
+    font-family: "Inter", sans-serif;
+    margin-top: 0.6em;
+    color: var(--ink) !important;
+  }
+  dd { margin: 0.2em 0 0.6em 1.4em; color: var(--ink-soft) !important; }
+
+  /* ------------------------------------------------------------
+     17. EMBEDS / FRONTMATTER
+     ------------------------------------------------------------ */
+  .markdown-embed,
+  .internal-embed {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0.6em 0 !important;
+    background: transparent !important;
+  }
+  .markdown-embed-title { display: none !important; }
+  .frontmatter,
+  .metadata-container,
+  .metadata-properties-heading,
+  pre.frontmatter { display: none !important; }
+
+  /* ------------------------------------------------------------
+     18. PAGE-BREAK SAFETY NET
+     ------------------------------------------------------------ */
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  figure, .callout, pre, table, blockquote,
+  mjx-container[display="true"],
+  .mermaid, .tikzjax-container,
+  .block-language-d2, .block-language-plantuml {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  h1 + p, h2 + p, h3 + p, h4 + p,
+  h1 + ul, h2 + ul, h3 + ul,
+  h1 + ol, h2 + ol, h3 + ol {
+    page-break-before: avoid;
+    break-before: avoid;
+  }
+  p, li { break-inside: avoid-page; }
+
+  /* ------------------------------------------------------------
+     19. HIDE OBSIDIAN UI NOISE
+     ------------------------------------------------------------ */
+  .frontmatter-container,
+  .embedded-backlinks,
+  .backlink-pane,
+  .mod-header,
+  .view-header,
+  .view-actions,
+  .status-bar,
+  .workspace-leaf-resize-handle,
+  .markdown-source-view,
+  .cm-gutters,
+  .cm-active,
+  .nav-folder,
+  .titlebar,
+  .workspace-ribbon,
+  .markdown-preview-pusher,
+  .inline-title,
+  .metadata-property-icon,
+  .mod-cta { display: none !important; }
+}
